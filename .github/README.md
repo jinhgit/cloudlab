@@ -73,7 +73,7 @@
 13. [Backend API 개요](#13-backend-api-개요)
 14. [보안](#14-보안)
 15. [장애 복구 시나리오](#15-장애-복구-시나리오)
-16. [면접 데모 (5분)](#16-면접-데모-5분)
+16. [데모 (5분)](#16-면접-데모-5분)
 17. [성능 테스트](#17-성능-테스트)
 18. [트러블슈팅](#18-트러블슈팅)
 19. [테스트](#19-테스트)
@@ -87,9 +87,9 @@
 
 ## 1. 프로젝트 소개
 
-**CloudLab**은 상용 클라우드 콘솔(예: AWS Console)처럼 동작하는 **Self-Hosted DevOps / 내부 운영 플랫폼**이다.
+**CloudLab**은 상용 클라우드 콘솔(예: AWS Console)처럼 동작하는 **Self-Hosted DevOps / 내부 운영 플랫폼**입니다.
 
-웹 브라우저만으로 다음을 수행한다.
+웹 브라우저만으로 다음을 수행합니다.
 
 | 영역 | 구현 상태 |
 |------|-----------|
@@ -102,8 +102,7 @@
 | 배포 | GitHub Actions run 목록 (토큰 설정 시) · CD 파이프라인 |
 | DB / Redis | PostgreSQL size/connections · Redis INFO |
 
-> **웹 서비스가 목적이 아니다.**  
-> **DevOps 운영 플랫폼을 설계·구축·운영하는 역량**을 증명하는 것이 목적이다.
+
 
 | 항목 | 내용 |
 |------|------|
@@ -293,7 +292,7 @@ cd frontend && cp .env.example .env.local && npm ci && npm run dev
 kubectl -n cloudlab get pods
 ```
 
-면접 복구 데모:
+복구 데모:
 
 ```bash
 kubectl -n cloudlab delete pod -l app.kubernetes.io/name=cloudlab-backend
@@ -463,7 +462,7 @@ Alert rules: backend down, target down, node CPU/memory pressure.
 
 ---
 
-## 16. 면접 데모
+## 16. 데모
 
 ### 원커맨드
 

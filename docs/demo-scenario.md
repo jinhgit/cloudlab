@@ -1,4 +1,4 @@
-# Interview Demo Scenario (5 minutes)
+# Demo Scenario (5 minutes)
 
 > **운영 플레이북(최신):** [demo-playbook.md](./demo-playbook.md)  
 > **원커맨드:** `./scripts/demo-reset.sh` → `./scripts/demo-run.sh`

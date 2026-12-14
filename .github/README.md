@@ -206,27 +206,25 @@ cloudlab/
 
 ### 사전 요구
 
-- Docker + Docker Compose
+- Git, Bash, curl, 실행 중인 Docker 및 Docker Compose v2 (`docker compose up --wait` 지원)
 - (선택) Java 21, Node 22 — 로컬 IDE 개발용
 - (선택) kubectl / k3s — 클러스터 배포용
 
-### 풀 스택
+### 풀 스택 한 번에 실행
+
+처음 설치할 때 터미널에서 아래 한 줄을 실행한다.
 
 ```bash
-git clone https://github.com/jinhgit/cloudlab.git
-cd cloudlab
-cp .env.example .env
+git clone https://github.com/jinhgit/cloudlab.git && cd cloudlab && ./scripts/logging-up.sh
+```
 
-# App + Monitoring + Logging
-docker compose \
-  -f docker-compose.yml \
-  -f docker-compose.monitoring.yml \
-  -f docker-compose.logging.yml \
-  up -d --build
+이미 내려받았다면 저장소 루트에서 실행한다.
 
-# 또는 헬퍼
+```bash
 ./scripts/logging-up.sh
 ```
+
+스크립트는 `.env`가 없으면 `.env.example`에서 생성하고, 프런트엔드·백엔드 이미지를 빌드한 뒤 앱·모니터링·로깅 서비스 11개를 기동한다. 서비스 준비와 HTTP 응답을 확인한 뒤 실제 접속 주소를 출력한다. 첫 실행에는 이미지와 의존성 다운로드가 필요하다. Kubernetes 클러스터는 [별도 구성](#8-kubernetes-구성)이다.
 
 | Service | URL |
 |---------|-----|
@@ -237,6 +235,17 @@ docker compose \
 | **Grafana** | http://localhost:3001 (admin / `.env`) |
 | **Loki** | http://localhost:3100/ready |
 | **Alertmanager** | http://localhost:9093 |
+| **Promtail** | http://localhost:9080/ready |
+
+위 표는 기본 주소다. Tomcat 등 다른 서버가 `8080`을 사용한다면 `.env`에서 다음 설정을 맞춘 뒤 `./scripts/logging-up.sh`를 다시 실행한다.
+
+```dotenv
+SERVER_PORT=8088
+NEXT_PUBLIC_API_URL=http://localhost:8088
+NEXT_PUBLIC_WS_URL=ws://localhost:8088/ws
+```
+
+중지는 저장소 루트에서 `./scripts/logging-down.sh`를 실행한다. 데이터 볼륨은 유지되며, `-v`를 붙이면 데이터 볼륨까지 삭제된다.
 
 ### 개별 개발
 
@@ -247,13 +256,6 @@ cd backend && ./gradlew bootRun
 
 # Frontend
 cd frontend && cp .env.example .env.local && npm ci && npm run dev
-```
-
-중지:
-
-```bash
-./scripts/logging-down.sh
-# 볼륨 포함: ./scripts/logging-down.sh -v
 ```
 
 ---
